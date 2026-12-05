@@ -22,3 +22,16 @@ test('the project builds on a supported Node.js release', () => {
   assert.match(workflow, /node-version:\s*(?:22|24)\b/);
   assert.doesNotMatch(workflow, /node-version:\s*20\b/);
 });
+
+test('the Pages build does not restore or save a dependency cache', () => {
+  assert.doesNotMatch(workflow, /^\s*cache:/m);
+  assert.match(workflow, /package-manager-cache:\s*false\b/);
+  assert.doesNotMatch(workflow, /uses:\s*actions\/cache@/);
+});
+
+test('Dependabot monitors the npm dependencies', () => {
+  const dependabot = readFileSync(new URL('../.github/dependabot.yml', import.meta.url), 'utf8');
+  assert.match(dependabot, /^version:\s*2$/m);
+  assert.match(dependabot, /package-ecosystem:\s*npm\b/);
+  assert.match(dependabot, /directory:\s*\/$/m);
+});
