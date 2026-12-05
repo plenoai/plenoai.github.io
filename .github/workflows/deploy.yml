@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: read
+  checks: read
 
 concurrency:
   group: pages-${{ github.event.pull_request.number || github.ref }}
@@ -27,7 +28,13 @@ jobs:
           cache: npm
 
       - run: npm ci
+      - name: Require official Treewitness success for this push
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/scripts/require-treewitness.sh
       - run: npm test
+        if: github.event_name != 'push'
       - run: npm run build
 
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
