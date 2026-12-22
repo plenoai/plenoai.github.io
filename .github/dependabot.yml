@@ -4,3 +4,9 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # One pull request per run: merging one update makes the quality record of every other open update stale.
+    cooldown:
+      default-days: 3
+    groups:
+      npm:
+        patterns: ["*"]
