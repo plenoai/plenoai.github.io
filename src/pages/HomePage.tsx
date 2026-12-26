@@ -121,8 +121,8 @@ const ProductsSection: React.FC = () => {
     {
       title: 'Pleno Anonymize',
       description: 'PII Filter Backend Service',
-      githubUrl: 'https://github.com/plenoai/pleno-anonymize',
-      websiteUrl: 'https://plenoai.com/pleno-anonymize/',
+      githubUrl: 'https://github.com/plenoai/pleno-dlp/tree/main/anonymize',
+      websiteUrl: 'https://plenoai.com/pleno-dlp/anonymize/',
       icon: <Shield className="w-5 h-5 text-zinc-100" />,
     },
     {
@@ -160,7 +160,7 @@ const ProductsSection: React.FC = () => {
 
 const Footer: React.FC = () => {
   const products = [
-    { name: 'Anonymize', privacyUrl: 'https://plenoai.com/pleno-anonymize/privacy', termsUrl: 'https://plenoai.com/pleno-anonymize/terms' },
+    { name: 'Anonymize', privacyUrl: 'https://plenoai.com/pleno-dlp/anonymize/privacy/', termsUrl: 'https://plenoai.com/pleno-dlp/anonymize/terms/' },
     { name: 'Audit', privacyUrl: 'https://plenoai.com/pleno-audit/privacy', termsUrl: 'https://plenoai.com/pleno-audit/terms' },
     { name: 'Live', privacyUrl: 'https://plenoai.com/pleno-live/privacy', termsUrl: 'https://plenoai.com/pleno-live/terms' },
   ];
